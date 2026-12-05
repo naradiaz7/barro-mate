@@ -1,10 +1,10 @@
 import { createContext, useContext, useState } from "react";
 
-const CartContext = createContext();
+const CarritoContext = createContext();
 
-export const useCart = () => useContext(CartContext);
+export const useCarrito = () => useContext(CarritoContext);
 
-export function CartProvider({ children }) {
+export function CarritoProvider({ children }) {
   const [cart, setCart] = useState([]);
 
   const addToCart = (producto, cantidad = 1) => {
@@ -26,8 +26,8 @@ export function CartProvider({ children }) {
   const totalPrice = cart.reduce((acc, p) => acc + p.precio * p.cantidad, 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, totalItems, totalPrice }}>
+    <CarritoContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, totalItems, totalPrice }}>
       {children}
-    </CartContext.Provider>
+    </CarritoContext.Provider>
   );
 }

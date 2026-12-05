@@ -1,7 +1,5 @@
 const equipo = [
-  { nombre: "Nara", rol: "Diseño y desarrollo web", foto: "https://placehold.co/160x160/b5654a/f6ede3?text=N" },
-  { nombre: "Nombre Apellido", rol: "Taller de cerámica", foto: "https://placehold.co/160x160/9aa58f/2b2b2b?text=2" },
-  { nombre: "Nombre Apellido", rol: "Atención al cliente", foto: "https://placehold.co/160x160/d9a066/2b2b2b?text=3" },
+  { nombre: "Nara Diaz", rol: "Diseño y desarrollo web", foto: "https://placehold.co/160x160/b5654a/f6ede3?text=N" },
 ];
 
 function PersonaCard({ nombre, rol, foto }) {

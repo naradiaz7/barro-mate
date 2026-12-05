@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cualquiera ve el catálogo; solo usuarios con sesión iniciada lo modifican
+    match /productos/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.precio is number
+        && request.resource.data.precio > 0;
+      allow delete: if request.auth != null;
+    }
+  }
+}
