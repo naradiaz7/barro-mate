@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-
-const categorias = ["Mates", "Cerámica", "Accesorios", "Sets"];
+import { FaArrowRight } from "react-icons/fa";
+import { categorias } from "../categorias";
+import Seo from "../components/Seo";
 
 export default function Home() {
   return (
     <section className="bento">
+      <Seo titulo="Mates y cerámica artesanal" descripcion="Mates, bombillas y cerámica artesanal hechos a mano en Buenos Aires." />
       <div className="tile t-hero">
         <span className="etiqueta">Hecho en Buenos Aires</span>
         <div>
@@ -54,7 +56,7 @@ export default function Home() {
 
       <Link to="/productos" className="tile t-cta">
         <span>Ver todo el catálogo</span>
-        <span className="flecha">→</span>
+        <span className="flecha"><FaArrowRight aria-hidden="true" /></span>
       </Link>
     </section>
   );

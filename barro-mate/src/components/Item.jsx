@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FaEye } from "react-icons/fa";
 
 export default function Item({ id, nombre, categoria, precio, imagen }) {
   return (
@@ -10,7 +11,7 @@ export default function Item({ id, nombre, categoria, precio, imagen }) {
         <span className="categoria">{categoria}</span>
         <h3>{nombre}</h3>
         <p className="precio">${precio.toLocaleString("es-AR")}</p>
-        <Link to={`/producto/${id}`} className="btn">Ver detalle</Link>
+        <Link to={`/producto/${id}`} className="btn"><FaEye aria-hidden="true" /> Ver detalle</Link>
       </div>
     </article>
   );

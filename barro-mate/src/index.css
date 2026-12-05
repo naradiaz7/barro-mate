@@ -1,3 +1,6 @@
+/* Bootstrap va en una capa para que los estilos propios tengan prioridad */
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+
 :root {
   --bg: #f3ecdd; --card: #fbf7ee; --arena: #e6d9c0; --texto: #232a1f; --borde: #dccfb3;
   --claro: #f3ecdd; --oscuro: #232a1f;
@@ -5,7 +8,7 @@
   --cuero: #8a5a3b; --terra: #c06c4a; --miel: #d9a441;
   --r: 24px;
 }
-* { box-sizing: border-box; margin: 0; }
+h1, h2, h3, p, ul { margin: 0; }
 body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.5; }
 h1, h2, h3, .logo, .num { font-family: "Fraunces", Georgia, serif; }
 img { max-width: 100%; display: block; }
@@ -13,11 +16,13 @@ a { color: inherit; }
 
 /* Barra superior y navbar flotante */
 .header { background: var(--yerba-osc); color: var(--claro); text-align: center; font-size: .82rem; padding: .5rem 1rem; }
-.navbar { position: sticky; top: .75rem; z-index: 10; margin: .75rem 5vw 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .8rem .6rem 1.4rem; background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--borde); border-radius: 999px; box-shadow: 0 8px 24px -16px rgba(35,42,31,.4); }
+.navbar { position: sticky; top: .75rem; z-index: 10; margin: .75rem 5vw 0; display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; padding: .6rem .8rem .6rem 1.4rem; background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(12px); border-radius: 32px; }
+.navbar-acciones { display: flex; align-items: center; gap: .6rem; }
+.navbar-toggler { border: 0; color: var(--yerba); }
 .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--yerba); }
-.navbar ul { display: flex; gap: .3rem; list-style: none; padding: 0; }
-.navbar ul a { display: block; text-decoration: none; font-weight: 500; padding: .45rem 1rem; border-radius: 999px; transition: background .2s, color .2s; }
-.navbar ul a:hover { background: var(--arena); }
+.navbar ul { display: flex; flex-direction: column; gap: .3rem; list-style: none; padding: .8rem 0 .4rem; }
+.navbar ul a, .navbar ul button { display: block; width: 100%; border: 0; background: transparent; color: inherit; text-align: left; text-decoration: none; font-weight: 500; padding: .45rem 1rem; border-radius: 999px; transition: background .2s, color .2s; }
+.navbar ul a:hover, .navbar ul button:hover { background: var(--arena); }
 .navbar ul a.active { background: var(--yerba); color: var(--claro); }
 .cart-widget { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--yerba); color: var(--claro); transition: transform .2s, background .2s; }
 .cart-widget:hover { background: var(--terra); transform: scale(1.08); }
@@ -26,14 +31,22 @@ a { color: inherit; }
 
 .contenedor { max-width: 1180px; margin: 0 auto; padding: 2rem 5vw 3rem; min-height: 60vh; }
 .estado { text-align: center; padding: 3rem 0; }
+div.estado { display: grid; justify-items: center; gap: 1rem; }
 h2 { font-size: 2.1rem; margin-bottom: 1.2rem; }
 
+@media (min-width: 992px) {
+  .navbar-acciones { order: 1; }
+  .navbar-collapse { justify-content: center; }
+  .navbar ul { flex-direction: row; padding: 0; }
+}
+
 /* Botones */
-.btn { display: inline-block; background: var(--yerba); color: var(--claro); border: 0; padding: .65rem 1.3rem; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--yerba); color: var(--claro); border: 0; padding: .65rem 1.3rem; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; }
 .btn:hover { background: var(--terra); transform: translateY(-2px); }
 .btn-grande { padding: .9rem 1.8rem; }
 .btn-claro { background: var(--claro); color: var(--yerba-osc); }
 .btn-claro:hover { background: var(--miel); color: var(--oscuro); }
+.btn-peligro { background: #a4372a; }
 .btn-sec { background: transparent; color: var(--texto); border: 1px solid var(--texto); }
 .btn-sec:hover { background: var(--texto); color: var(--bg); }
 
@@ -66,9 +79,8 @@ h2 { font-size: 2.1rem; margin-bottom: 1.2rem; }
 .chip:hover { background: var(--arena); transform: translateY(-2px); }
 .chip.on { background: var(--yerba); color: var(--claro); border-color: var(--yerba); }
 
-/* Catálogo en bento */
-.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.item { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--borde); border-radius: var(--r); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+/* Catálogo */
+.item { height: 100%; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--borde); border-radius: var(--r); overflow: hidden; transition: transform .25s, box-shadow .25s; }
 .item:hover { transform: translateY(-5px); box-shadow: 0 18px 32px -16px rgba(35,42,31,.45); }
 .item-img { overflow: hidden; aspect-ratio: 1; }
 .item-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -77,17 +89,11 @@ h2 { font-size: 2.1rem; margin-bottom: 1.2rem; }
 .categoria { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--musgo); font-weight: 700; }
 .precio { font-weight: 600; }
 .precio.grande { font-size: 1.7rem; margin: .5rem 0 1rem; }
-@media (min-width: 900px) {
-  .grilla .item:first-child { grid-column: span 2; grid-row: span 2; }
-  .grilla .item:first-child .item-img { aspect-ratio: auto; flex: 1; min-height: 0; }
-  .grilla .item:first-child h3 { font-size: 1.6rem; }
-}
 
 /* Detalle */
-.detalle { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: stretch; }
-.detalle > img { border-radius: var(--r); width: 100%; height: 100%; object-fit: cover; }
-.detalle > div { background: var(--card); border: 1px solid var(--borde); border-radius: var(--r); padding: 2rem; }
-.detalle h2 { margin-bottom: 0; }
+.detalle-img { border-radius: var(--r); width: 100%; aspect-ratio: 1; object-fit: cover; }
+.detalle-info { background: var(--card); border: 1px solid var(--borde); border-radius: var(--r); padding: 2rem; height: 100%; }
+.detalle-info h2 { margin-bottom: 0; }
 .cantidad { display: inline-flex; align-items: center; gap: 1rem; margin: 1.5rem 1rem 1.5rem 0; background: var(--arena); border-radius: 999px; padding: .25rem; }
 .cantidad button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--card); color: var(--texto); font-size: 1.1rem; cursor: pointer; transition: background .2s; }
 .cantidad button:hover { background: var(--miel); }
@@ -118,14 +124,10 @@ h2 { font-size: 2.1rem; margin-bottom: 1.2rem; }
   .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
   .t-hero { grid-column: span 2; grid-row: span 2; }
   .t-cats { grid-column: span 2; }
-  .detalle { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .navbar { padding-left: 1rem; }
-  .logo { font-size: 1.2rem; }
-  .navbar ul a { padding: .4rem .6rem; font-size: .88rem; }
-  .carrito-lista li { grid-template-columns: 56px 1fr auto; }
-  .carrito-lista li button { display: none; }
+  .carrito-lista li { grid-template-columns: 56px 1fr auto auto; gap: .6rem; }
+  .carrito-lista img { width: 56px; height: 56px; }
   .carrito-total { flex-direction: column; gap: 1rem; align-items: flex-start; }
 }
 
@@ -141,7 +143,7 @@ h2 { font-size: 2.1rem; margin-bottom: 1.2rem; }
 body { font-family: "Nunito", system-ui, sans-serif; }
 
 /* Superficies claras (tarjetas de arcilla clara) */
-.item, .t-cats, .t-mate, .detalle > div, .carrito-lista li, .chip {
+.item, .t-cats, .t-mate, .detalle-info, .carrito-lista li, .chip {
   border: 0;
   box-shadow: 10px 14px 26px -10px var(--sh), inset -6px -8px 14px var(--lo), inset 6px 8px 14px var(--hi);
 }
@@ -176,7 +178,7 @@ body { font-family: "Nunito", system-ui, sans-serif; }
 .item-img { margin: .7rem .7rem 0; border-radius: 26px; box-shadow: inset 4px 5px 10px rgba(0, 0, 0, .18); }
 .item-img img { border-radius: 26px; }
 .item-body { padding: 1rem 1.3rem 1.4rem; }
-.detalle > img { box-shadow: 10px 14px 26px -10px var(--sh); }
+.detalle-img { box-shadow: 10px 14px 26px -10px var(--sh); }
 
 /* Selector de cantidad "hundido" */
 .cantidad { box-shadow: inset 4px 5px 10px var(--lo), inset -4px -5px 10px var(--hi); }
@@ -192,3 +194,7 @@ body { font-family: "Nunito", system-ui, sans-serif; }
 .t-hero::before { content: ""; position: absolute; top: 1.6rem; right: 1.8rem; width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #b9c997, #5f7a4a 72%); box-shadow: 6px 9px 14px -4px rgba(0, 0, 0, .4), inset -6px -8px 12px rgba(0, 0, 0, .22), inset 5px 6px 10px rgba(255, 255, 255, .35); }
 .t-mate svg { filter: drop-shadow(8px 12px 10px rgba(35, 42, 31, .35)); }
 .badge { box-shadow: 2px 3px 6px rgba(0, 0, 0, .35), inset -2px -2px 4px rgba(0, 0, 0, .15), inset 2px 2px 4px rgba(255, 255, 255, .5); }
+
+/* Componentes de Bootstrap con los colores del sitio */
+.modal-content { background: var(--card); color: var(--texto); border: 0; border-radius: var(--r); }
+.pagination { --bs-pagination-color: var(--yerba); --bs-pagination-hover-color: var(--yerba); --bs-pagination-focus-color: var(--yerba); --bs-pagination-active-bg: var(--yerba); --bs-pagination-active-border-color: var(--yerba); }
