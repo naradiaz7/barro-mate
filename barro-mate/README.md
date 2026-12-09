@@ -9,6 +9,14 @@ Tienda online de mates y cerámica artesanal. Entrega final del curso de React.
 - Panel de gestión (`/admin`), solo para usuarios con sesión iniciada: crear, editar y eliminar productos.
 - Diseño adaptable a celular, tablet y escritorio.
 
+## Usuario de prueba
+Para entrar al panel de gestión (`/admin`):
+
+- **Correo:** admin@admin.com
+- **Contraseña:** admin123
+
+También podés crear una cuenta nueva desde **Registrate**.
+
 **Stack:** React 18, Vite, React Router, Context API, Firebase (Authentication, Firestore y Hosting), React-Bootstrap, styled-components, React Icons y React Helmet (`react-helmet-async`).
 
 ## Instalar y ejecutar
